@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PINKCARE | Your feelings matter</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff5f8;
+    color: #684b59;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #eecbd8;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #df82a7;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+nav a {
+    text-decoration: none;
+    color: #875d70;
+    margin-left: 22px;
+    font-weight: 800;
+}
+
+nav a:hover {
+    color: #df82a7;
+}
+
+.language-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #fff5f8;
+}
+
+.language-toggle button {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 10px;
+    background: transparent;
+    color: #875d70;
+    font-family: inherit;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.language-toggle button.active {
+    background: #df82a7;
+    color: white;
+}
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.account-button { border: none; border-radius: 12px; background: #f9e6ef; color: #875d70; padding: 9px 12px; font-family: inherit; font-weight: 900; cursor: pointer; }
+
+.hero {
+    margin: 35px auto;
+    width: 88%;
+    min-height: 300px;
+    border-radius: 30px;
+    padding: 55px;
+    background: linear-gradient(120deg, #ffe0eb, #fcecf6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #c76891;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 22px;
+    max-width: 550px;
+}
+
+.hero-emoji {
+    font-size: 110px;
+}
+
+.btn {
+    background: #df82a7;
+    color: white;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #c76891;
+    transform: translateY(-2px);
+}
+
+.container {
+    width: 88%;
+    margin: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 23px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px #f0dce4;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #d8789e;
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: #98798a;
+    margin-top: 5px;
+}
+
+.section {
+    background: white;
+    margin-bottom: 28px;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 5px 18px #f0dce4;
+}
+
+.section h2 {
+    color: #c76891;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #98798a;
+    margin-bottom: 22px;
+}
+
+.moods {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.mood {
+    background: #fff5f8;
+    border: 2px solid #f8dce7;
+    border-radius: 17px;
+    padding: 17px 5px;
+    cursor: pointer;
+    color: #875d70;
+    font-family: inherit;
+    font-weight: 800;
+}
+
+.mood span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 7px;
+}
+
+.mood:hover,
+.mood.selected {
+    background: #fbdce8;
+    border-color: #df82a7;
+}
+
+#selectedMood {
+    color: #c76891;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+#moodReasonStatus {
+    color: #c76891;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: 800;
+    color: #875d70;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #efd0dd;
+    border-radius: 12px;
+    background: #fffafd;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #df82a7;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.diary-item {
+    margin-top: 15px;
+    padding: 18px;
+    background: #fff5f8;
+    border-radius: 15px;
+    border: 1px solid #f8dce7;
+}
+
+.leisure-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 15px 18px;
+    background: #fff5f8;
+    border: 1px solid #f8dce7;
+    border-radius: 15px;
+}
+
+.leisure-item label {
+    flex: 1;
+    margin: 0;
+    cursor: pointer;
+}
+
+.leisure-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #df82a7;
+}
+
+.leisure-item.done label {
+    color: #a98b9a;
+    text-decoration: line-through;
+}
+
+.wish-item.done > p {
+    color: #a98b9a;
+    text-decoration: line-through;
+}
+
+.wish-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #875d70;
+    font-weight: 800;
+}
+
+.wish-status input {
+    width: 18px;
+    height: 18px;
+    accent-color: #df82a7;
+}
+
+.relationship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.relationship-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #fff5f8;
+    border: 1px solid #f8dce7;
+    line-height: 1.65;
+}
+
+.relationship-card h3 {
+    color: #c76891;
+    margin-bottom: 8px;
+}
+
+.skincare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.skincare-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #fff5f8;
+    border: 1px solid #f8dce7;
+    line-height: 1.65;
+}
+
+.skincare-card h3 {
+    color: #c76891;
+    margin-bottom: 8px;
+}
+
+.diary-item h3 {
+    color: #c76891;
+    margin-bottom: 7px;
+}
+
+.diary-item p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.diary-item small {
+    display: block;
+    color: #a98b9a;
+    margin: 8px 0;
+}
+
+.delete-btn, .edit-btn {
+    background: transparent;
+    color: #c76891;
+    border: none;
+    cursor: pointer;
+    font-weight: 800;
+    margin-right: 13px;
+    margin-top: 10px;
+}
+
+.quote {
+    padding: 25px;
+    background: #fff0f5;
+    border-radius: 18px;
+    color: #bd6b90;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.modal-backdrop { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(86,55,70,.35); align-items: center; justify-content: center; padding: 20px; }
+.modal-backdrop.open { display: flex; }
+.account-modal { width: min(430px, 100%); background: white; border-radius: 24px; padding: 28px; box-shadow: 0 18px 50px rgba(102,62,81,.22); }
+.modal-heading { display: flex; justify-content: space-between; align-items: center; }
+.modal-heading h2 { color: #c76891; }
+.close-modal { border: none; background: transparent; color: #98798a; font-size: 24px; cursor: pointer; }
+.account-status { margin-top: 12px; color: #c76891; font-weight: 800; }
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #b58b9f;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 30px 22px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-emoji {
+        font-size: 75px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .moods {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .relationship-grid, .skincare-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-actions { width: 100%; justify-content: center; }
+
+    .container, .hero {
+        width: 93%;
+    }
+
+    .section {
+        padding: 22px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">♡ PINKCARE</div>
+
+    <nav>
+        <a href="#home" data-i18n="navHome">Нүүр</a>
+        <a href="#mood" data-i18n="navMood">Mood</a>
+        <a href="#diary" data-i18n="navDiary">Diary</a>
+        <a href="#leisure" data-i18n="navLeisure">Чөлөөт цаг</a>
+        <a href="#wishes" data-i18n="navWishes">Хүсэл мөрөөдөл</a>
+        <a href="#relationship" data-i18n="navRelationship">Харилцаа</a>
+        <a href="#skincare" data-i18n="navSkincare">Арьс арчилгаа</a>
+        <a href="#advice" data-i18n="navReminder">Сануулга</a>
+    </nav>
+    <div class="header-actions">
+        <button type="button" class="account-button" id="accountButton" data-i18n="accountButton">Бүртгэл</button>
+        <div class="language-toggle" aria-label="Language">
+            <button type="button" id="mnButton" data-lang="mn">MN</button>
+            <button type="button" id="enButton" data-lang="en">EN</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h1 data-i18n="heroTitle">Сайн уу, хөөрхөн сэтгэл минь! 💗</h1>
+
+        <p data-i18n="heroText">
+            PINKCARE-д тавтай морил.
+            Өөрийн мэдрэмжээ ойлгож, бодлоо илэрхийлж,
+            өөртөө хайр халамж бэлэглээрэй.
+            Чиний мэдрэмж үнэ цэнтэй.
+        </p>
+
+        <a href="#mood">
+            <button class="btn" data-i18n="heroButton">Мэдрэмжээ тэмдэглэх ♡</button>
+        </a>
+    </div>
+
+    <div class="hero-emoji">🌷🎀</div>
+</section>
+
+<main class="container">
+
+<section class="stats">
+    <div class="stat-card">
+        <h2 id="streak">0 🔥</h2>
+        <p data-i18n="streakLabel">My Daily Streak</p>
+    </div>
+
+    <div class="stat-card">
+        <h2 id="entryCount">0 📖</h2>
+        <p data-i18n="diaryCountLabel">My Diary</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>💗</h2>
+        <p data-i18n="careLabel">Take care of yourself</p>
+    </div>
+</section>
+
+<section class="section" id="mood">
+    <h2 data-i18n="moodTitle">🌈 Өнөөдөр чи ямар байна вэ?</h2>
+
+    <p class="subtitle" data-i18n="moodSubtitle">
+        Өөрт хамгийн ойр мэдрэгдэж байгаа emoji-г сонгоорой.
+    </p>
+
+    <div class="moods">
+        <button class="mood" data-mood="happy" data-emoji="😊">
+            <span>😊</span>
+            <span data-i18n-mood="happy">Аз жаргалтай</span>
+        </button>
+
+        <button class="mood" data-mood="calm" data-emoji="😌">
+            <span>😌</span>
+            <span data-i18n-mood="calm">Тайван</span>
+        </button>
+
+        <button class="mood" data-mood="excited" data-emoji="🥰">
+            <span>🥰</span>
+            <span data-i18n-mood="excited">Догдолсон</span>
+        </button>
+
+        <button class="mood" data-mood="tired" data-emoji="😴">
+            <span>😴</span>
+            <span data-i18n-mood="tired">Ядарсан</span>
+        </button>
+
+        <button class="mood" data-mood="sad" data-emoji="😔">
+            <span>😔</span>
+            <span data-i18n-mood="sad">Гунигтай</span>
+        </button>
+
+        <button class="mood" data-mood="worried" data-emoji="😟">
+            <span>😟</span>
+            <span data-i18n-mood="worried">Сандарсан</span>
+        </button>
+
+        <button class="mood" data-mood="anxious" data-emoji="😮‍💨">
+            <span>😮‍💨</span>
+            <span data-i18n-mood="anxious">Шантарсан</span>
+        </button>
+
+        <button class="mood" data-mood="bored" data-emoji="😑">
+            <span>😑</span>
+            <span data-i18n-mood="bored">Залхсан</span>
+        </button>
+    </div>
+
+    <p id="selectedMood" data-i18n="moodPrompt">
+        Өнөөдрийн мэдрэмжээ сонгоорой 💗
+    </p>
+    <form id="moodReasonForm">
+        <label for="moodReason" data-i18n="moodReasonLabel">Яагаад ийм мэдрэмж төрж байгаагаа бичээрэй</label>
+        <textarea id="moodReason" rows="3" maxlength="1000" data-i18n-placeholder="moodReasonPlaceholder" placeholder="Өнөөдөр ийм мэдрэмж төрөхөд юу нөлөөлөв?"></textarea>
+        <br><br>
+        <button type="submit" class="btn" data-i18n="moodReasonSave">Тайлбараа хадгалах ♡</button>
+        <p id="moodReasonStatus" role="status" aria-live="polite"></p>
+    </form>
+    <div class="diary-item" id="moodReasonHistory">
+        <h3 data-i18n="moodReasonHistoryTitle">📝 Хадгалсан тайлбарууд</h3>
+        <div id="moodReasonList"></div>
+    </div>
+</section>
+
+<section class="section" id="diary">
+    <h2 data-i18n="diaryTitle">📖 My Emotional Diary</h2>
+
+    <p class="subtitle" data-i18n="diarySubtitle">
+        Өдөрт болсон зүйлс болон бодлоо энд бичээрэй.
+    </p>
+
+    <form id="diaryForm">
+        <label data-i18n="titleLabel">Тэмдэглэлийн гарчиг</label>
+
+        <input
+            type="text"
+            id="diaryTitle"
+            placeholder="Миний өнөөдрийн өдөр..." data-i18n-placeholder="titlePlaceholder"
+            maxlength="70"
+            required
+        >
+
+        <label data-i18n="textLabel">Өнөөдрийн мэдрэмж, бодол</label>
+
+        <textarea
+            id="diaryText"
+            rows="5"
+            placeholder="Өнөөдөр би..." data-i18n-placeholder="textPlaceholder"
+            maxlength="2000"
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit" class="btn" id="saveButton" data-i18n="saveButton">
+            Хадгалах ♡
+        </button>
+    </form>
+
+    <br>
+
+    <h3 data-i18n="entriesTitle">🌸 Миний тэмдэглэлүүд</h3>
+
+    <div id="diaryList"></div>
+</section>
+
+<section class="section" id="leisure">
+    <h2 data-i18n="leisureTitle">🎨 Чөлөөт цагаараа хийх зүйлс</h2>
+    <p class="subtitle" data-i18n="leisureSubtitle">Хийж үзэхийг хүссэн зүйлсээ энд бичиж, жагсаалтаа бүрдүүлээрэй.</p>
+    <form id="leisureForm">
+        <label for="leisureInput" data-i18n="leisureInputLabel">Хийх зүйл</label>
+        <input type="text" id="leisureInput" maxlength="120" data-i18n-placeholder="leisurePlaceholder" placeholder="Жишээ нь: ном унших, зураг зурах..." required>
+        <br><br>
+        <button type="submit" class="btn" data-i18n="leisureAddButton">Жагсаалтад нэмэх ♡</button>
+    </form>
+    <div id="leisureList"></div>
+</section>
+
+<section class="section" id="wishes">
+    <h2 data-i18n="wishesTitle">💫 Миний хүсэл мөрөөдөл</h2>
+    <p class="subtitle" data-i18n="wishesSubtitle">Хүсэж мөрөөддөг зүйлсээ энд бичиж, өөртөө хадгалаарай.</p>
+    <form id="wishesForm">
+        <label for="wishesInput" data-i18n="wishesInputLabel">Миний хүсэл</label>
+        <textarea id="wishesInput" rows="3" maxlength="1000" data-i18n-placeholder="wishesPlaceholder" placeholder="Би ... хүсэж мөрөөддөг" required></textarea>
+        <br><br>
+        <button type="submit" class="btn" data-i18n="wishesAddButton">Хүслээ хадгалах ♡</button>
+    </form>
+    <div id="wishesList"></div>
+</section>
+
+<section class="section" id="relationship">
+    <h2 data-i18n="relationshipTitle">💕 Хайр дурлал, харилцааны зөвлөгөө</h2>
+    <p class="subtitle" data-i18n="relationshipSubtitle">Эрүүл, хүндлэлтэй харилцаанд туслах энгийн сануулгууд.</p>
+    <div class="relationship-grid">
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip1Title">🗣️ Илэн далангүй ярилц</h3>
+            <p data-i18n="relationshipTip1">Юу мэдэрч, юу хүсэж байгаагаа тайван хэлээрэй. Нөгөө хүнээ ч анхааралтай сонс.</p>
+        </article>
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip2Title">🤝 Хүндлэл хоёр талаасаа</h3>
+            <p data-i18n="relationshipTip2">Санал зөрсөн ч бие биенээ доромжлохгүй, дарамтлахгүй байх нь чухал.</p>
+        </article>
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip3Title">🌱 Өөрийнхөөрөө бай</h3>
+            <p data-i18n="relationshipTip3">Найз нөхөд, сонирхол, зорилгоо хадгал. Эрүүл хайр гэдэг өөрийгөө алдах биш.</p>
+        </article>
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip4Title">🧭 Хил хязгаараа хэл</h3>
+            <p data-i18n="relationshipTip4">Юунд тухтай, юунд тухгүй байгаагаа хэлэх эрхтэй. “Үгүй” гэдгийг хүндлэх ёстой.</p>
+        </article>
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip5Title">⏳ Яарах хэрэггүй</h3>
+            <p data-i18n="relationshipTip5">Итгэлцэл цаг хугацаанд бий болдог. Харилцааны алхам бүрт өөрийн хурдаа сонгоорой.</p>
+        </article>
+        <article class="relationship-card">
+            <h3 data-i18n="relationshipTip6Title">🛟 Аюулгүй байдлаа нэгдүгээрт</h3>
+            <p data-i18n="relationshipTip6">Айдас, сүрдүүлэг, хяналт, хүчирхийлэл байвал итгэдэг том хүн эсвэл мэргэжлийн хүнээс тусламж хүс.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="skincare">
+    <h2 data-i18n="skincareTitle">🌿 Арьс арчилгааны энгийн зөвлөгөө</h2>
+    <p class="subtitle" data-i18n="skincareSubtitle">Өдөр бүр хийж болох, арьсанд хэрэгтэй энгийн алхмууд.</p>
+    <div class="skincare-grid">
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip1Title">🧼 Зөөлөн угаах</h3>
+            <p data-i18n="skincareTip1">Өглөө, орой нүүрээ зөөлөн цэвэрлэгч, бүлээн усаар угаагаарай. Хэт үрж болохгүй.</p>
+        </article>
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip2Title">💧 Чийгшүүлэх</h3>
+            <p data-i18n="skincareTip2">Угаасны дараа арьсандаа тохирсон чийгшүүлэгч түрхээрэй. Тослог арьс ч чийгшүүлэх хэрэгтэй.</p>
+        </article>
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip3Title">☀️ Нарнаас хамгаалах</h3>
+            <p data-i18n="skincareTip3">Өдөр гадаа гарахдаа SPF 30-аас дээш нарны тос хэрэглэж, удаан байвал дахин түрхээрэй.</p>
+        </article>
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip4Title">🫧 Шинэ бүтээгдэхүүнийг аажмаар</h3>
+            <p data-i18n="skincareTip4">Нэг дор олон шинэ бүтээгдэхүүн бүү хэрэглэ. Эхлээд бага хэсэгт туршиж үзээрэй.</p>
+        </article>
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip5Title">🙅 Арьсаа бүү шах</h3>
+            <p data-i18n="skincareTip5">Батгыг шахах, ширүүн гуужуулах нь арьсыг цочроож, сорви үлдээж болзошгүй.</p>
+        </article>
+        <article class="skincare-card">
+            <h3 data-i18n="skincareTip6Title">🩺 Хэрэгтэй үед тусламж ав</h3>
+            <p data-i18n="skincareTip6">Арьс удаан өвдөх, загатнах, улайх эсвэл дордвол эмч, арьсны эмчээс зөвлөгөө аваарай.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="advice">
+    <h2 data-i18n="reminderTitle">🌷 Daily Reminder</h2>
+
+    <div class="quote" id="quote" data-i18n="quote0">
+        Чи төгс байх албагүй.
+        Өөрийнхөөрөө байх нь хангалттай. 💗
+    </div>
+
+    <button class="btn" onclick="newQuote()" data-i18n="newQuote">
+        Шинэ урам өгөх үг ♡
+    </button>
+
+</section>
+
+</main>
+
+<div class="modal-backdrop" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+    <div class="account-modal">
+        <div class="modal-heading"><h2 id="accountModalTitle" data-i18n="registerTitle">Бүртгүүлэх</h2><button type="button" class="close-modal" id="closeAccountModal" aria-label="Close">×</button></div>
+        <p class="subtitle" data-i18n="registerSubtitle">Өөрийн PINKCARE профайлаа үүсгээрэй.</p>
+        <form id="accountForm">
+            <label data-i18n="nameLabel">Нэр</label><input type="text" id="accountName" maxlength="40" data-i18n-placeholder="namePlaceholder" placeholder="Таны нэр" required>
+            <label data-i18n="emailLabel">Имэйл</label><input type="email" id="accountEmail" maxlength="100" data-i18n-placeholder="emailPlaceholder" placeholder="name@example.com" required>
+            <br><br><button type="submit" class="btn" data-i18n="registerButton">Бүртгүүлэх</button>
+        </form>
+        <p class="account-status" id="accountStatus"></p>
+    </div>
+</div>
+
+<footer>
+    ♡ PINKCARE ♡
+    <p data-i18n="footerLine1">Your feelings matter. Your story matters.</p>
+    <p data-i18n="footerLine2">Made with love 🌷</p>
+</footer>
+
+<script>
+const translations = {
+    mn: {
+        navHome: "Нүүр", navMood: "Мэдрэмж", navDiary: "Өдрийн тэмдэглэл", navLeisure: "Чөлөөт цаг", navWishes: "Хүсэл мөрөөдөл", navRelationship: "Харилцаа", navSkincare: "Арьс арчилгаа", navReminder: "Сануулга", accountButton: "Бүртгэл",
+        heroTitle: "Сайн уу, хөөрхөн сэтгэл минь! 💗",
+        heroText: "PINKCARE-д тавтай морил. Өөрийн мэдрэмжээ ойлгож, бодлоо илэрхийлж, өөртөө хайр халамж бэлэглээрэй. Чиний мэдрэмж үнэ цэнтэй.",
+        heroButton: "Мэдрэмжээ тэмдэглэх ♡", streakLabel: "Өдөр тутмын streak", diaryCountLabel: "Миний өдрийн тэмдэглэл", careLabel: "Өөрийгөө халамжил",
+        registerTitle: "Бүртгүүлэх", registerSubtitle: "Өөрийн PINKCARE профайлаа үүсгээрэй.", nameLabel: "Нэр", namePlaceholder: "Таны нэр", emailLabel: "Имэйл", emailPlaceholder: "name@example.com", registerButton: "Бүртгүүлэх", registered: "Бүртгэл амжилттай үүслээ", accountText: "Сайн уу",
+        moodTitle: "🌈 Өнөөдөр чи ямар байна вэ?", moodSubtitle: "Өөрт хамгийн ойр мэдрэгдэж байгаа emoji-г сонгоорой.", moodPrompt: "Өнөөдрийн мэдрэмжээ сонгоорой 💗", moodReasonLabel: "Яагаад ийм мэдрэмж төрж байгаагаа бичээрэй", moodReasonPlaceholder: "Өнөөдөр ийм мэдрэмж төрөхөд юу нөлөөлөв?", moodReasonSave: "Тайлбараа хадгалах ♡", moodReasonSaved: "Тайлбар хадгалагдлаа 💗", moodReasonNeedMood: "Эхлээд өнөөдрийн мэдрэмжээ сонгоорой.", moodReasonHistoryTitle: "📝 Хадгалсан тайлбарууд", moodReasonEmpty: "Одоогоор хадгалсан тайлбар алга.", moodReasonTimeUnknown: "Цаг хадгалагдаагүй", moodReasonRemove: "Устгах 🗑️",
+        diaryTitle: "📖 Миний сэтгэлийн өдрийн тэмдэглэл", diarySubtitle: "Өдөрт болсон зүйлс болон бодлоо энд бичээрэй.",
+        titleLabel: "Тэмдэглэлийн гарчиг", textLabel: "Өнөөдрийн мэдрэмж, бодол", titlePlaceholder: "Миний өнөөдрийн өдөр...", textPlaceholder: "Өнөөдөр би...",
+        saveButton: "Хадгалах ♡", entriesTitle: "🌸 Миний тэмдэглэлүүд", reminderTitle: "🌷 Өдөр тутмын сануулга", newQuote: "Шинэ урам өгөх үг ♡",
+        leisureTitle: "🎨 Чөлөөт цагаараа хийх зүйлс", leisureSubtitle: "Хийж үзэхийг хүссэн зүйлсээ энд бичиж, жагсаалтаа бүрдүүлээрэй.", leisureInputLabel: "Хийх зүйл", leisurePlaceholder: "Жишээ нь: ном унших, зураг зурах...", leisureAddButton: "Жагсаалтад нэмэх ♡", leisureEmpty: "Жагсаалт одоогоор хоосон байна. Эхний хийх зүйлээ нэмээрэй 🌷", leisureRemove: "Устгах 🗑️",
+        wishesTitle: "💫 Миний хүсэл мөрөөдөл", wishesSubtitle: "Хүсэж мөрөөддөг зүйлсээ энд бичиж, өөртөө хадгалаарай.", wishesInputLabel: "Миний хүсэл", wishesPlaceholder: "Би ... хүсэж мөрөөддөг", wishesAddButton: "Хүслээ хадгалах ♡", wishesEmpty: "Одоогоор хүсэл бичээгүй байна. Эхний мөрөөдлөө энд үлдээгээрэй 🌷", wishesDone: "Биелсэн гэж тэмдэглэх", wishesCompleted: "Биелсэн хүсэл ✨", wishesRemove: "Устгах 🗑️",
+        relationshipTitle: "💕 Хайр дурлал, харилцааны зөвлөгөө", relationshipSubtitle: "Эрүүл, хүндлэлтэй харилцаанд туслах энгийн сануулгууд.",
+        relationshipTip1Title: "🗣️ Илэн далангүй ярилц", relationshipTip1: "Юу мэдэрч, юу хүсэж байгаагаа тайван хэлээрэй. Нөгөө хүнээ ч анхааралтай сонс.",
+        relationshipTip2Title: "🤝 Хүндлэл хоёр талаасаа", relationshipTip2: "Санал зөрсөн ч бие биенээ доромжлохгүй, дарамтлахгүй байх нь чухал.",
+        relationshipTip3Title: "🌱 Өөрийнхөөрөө бай", relationshipTip3: "Найз нөхөд, сонирхол, зорилгоо хадгал. Эрүүл хайр гэдэг өөрийгөө алдах биш.",
+        relationshipTip4Title: "🧭 Хил хязгаараа хэл", relationshipTip4: "Юунд тухтай, юунд тухгүй байгаагаа хэлэх эрхтэй. “Үгүй” гэдгийг хүндлэх ёстой.",
+        relationshipTip5Title: "⏳ Яарах хэрэггүй", relationshipTip5: "Итгэлцэл цаг хугацаанд бий болдог. Харилцааны алхам бүрт өөрийн хурдаа сонгоорой.",
+        relationshipTip6Title: "🛟 Аюулгүй байдлаа нэгдүгээрт", relationshipTip6: "Айдас, сүрдүүлэг, хяналт, хүчирхийлэл байвал итгэдэг том хүн эсвэл мэргэжлийн хүнээс тусламж хүс.",
+        skincareTitle: "🌿 Арьс арчилгааны энгийн зөвлөгөө", skincareSubtitle: "Өдөр бүр хийж болох, арьсанд хэрэгтэй энгийн алхмууд.",
+        skincareTip1Title: "🧼 Зөөлөн угаах", skincareTip1: "Өглөө, орой нүүрээ зөөлөн цэвэрлэгч, бүлээн усаар угаагаарай. Хэт үрж болохгүй.",
+        skincareTip2Title: "💧 Чийгшүүлэх", skincareTip2: "Угаасны дараа арьсандаа тохирсон чийгшүүлэгч түрхээрэй. Тослог арьс ч чийгшүүлэх хэрэгтэй.",
+        skincareTip3Title: "☀️ Нарнаас хамгаалах", skincareTip3: "Өдөр гадаа гарахдаа SPF 30-аас дээш нарны тос хэрэглэж, удаан байвал дахин түрхээрэй.",
+        skincareTip4Title: "🫧 Шинэ бүтээгдэхүүнийг аажмаар", skincareTip4: "Нэг дор олон шинэ бүтээгдэхүүн бүү хэрэглэ. Эхлээд бага хэсэгт туршиж үзээрэй.",
+        skincareTip5Title: "🙅 Арьсаа бүү шах", skincareTip5: "Батгыг шахах, ширүүн гуужуулах нь арьсыг цочроож, сорви үлдээж болзошгүй.",
+        skincareTip6Title: "🩺 Хэрэгтэй үед тусламж ав", skincareTip6: "Арьс удаан өвдөх, загатнах, улайх эсвэл дордвол эмч, арьсны эмчээс зөвлөгөө аваарай.",
+        footerLine1: "Таны мэдрэмж үнэ цэнтэй. Таны түүх чухал.", footerLine2: "Хайраар бүтээв 🌷",
+        moodSelected: "Өнөөдрийн мэдрэмж", chooseMood: "Өнөөдрийн мэдрэмжээ сонгоорой 💗",
+        emptyDiary: "Одоогоор тэмдэглэл алга. Эхний бичвэрээ үлдээгээрэй 🌸", edit: "Засах ✏️", remove: "Устгах 🗑️",
+        saved: "Тэмдэглэл амжилттай хадгалагдлаа 💗", deleteConfirm: "Энэ тэмдэглэлийг устгах уу?", editSave: "Өөрчлөлтийг хадгалах ♡",
+        moods: {happy:"Аз жаргалтай", calm:"Тайван", excited:"Догдолсон", tired:"Ядарсан", sad:"Гунигтай", worried:"Сандарсан", anxious:"Шантарсан", bored:"Залхсан"},
+        quotes: [
+            "Чи төгс байх албагүй. Өөрийнхөөрөө байх нь хангалттай. 💗",
+            "Өөртөө бусдад ханддаг шигээ зөөлөн хандаарай. 🌷",
+            "Бүхнийг нэг өдөрт амжуулах албагүй. Жижиг алхам ч ахиц юм. ✨",
+            "Чиний мэдрэмж чухал. Өөрийгөө сонсоорой. 🎀",
+            "Амрах нь бас өөртөө анхаарал тавьж байгаа хэлбэр юм. 🌸",
+            "Чи тусламж хүсэж болно. Чи ганцаараа бүхнийг даван туулах албагүй. 💕",
+            "Өнөөдөр чамд хамгийн багадаа нэг сайхан зүйл олдох болно. 🌞",
+            "Өөрийн дэвшилээ тэмдэглээрэй — жижиг алхам ч чухал. 🌱",
+            "Чи өдөр бүр сайжирч байна. Үүнийг өөртөө хэлээрэй. 💗",
+            "Хэзээ ч оройтсонгүй: шинэчлээд, дахин эхлэх боломж үргэлж бий. 🕊️",
+            "Таны зүрхний дууг сонс. Чи өөрийгөө мэдэрч чадна. 🎀"
+        ]
+    },
+    en: {
+        navHome: "Home", navMood: "Mood", navDiary: "Diary", navLeisure: "Free time", navWishes: "My wishes", navRelationship: "Relationships", navSkincare: "Skin care", navReminder: "Reminder", accountButton: "Account",
+        heroTitle: "Hello, my lovely heart! 💗",
+        heroText: "Welcome to PINKCARE. Understand your feelings, express your thoughts, and show yourself kindness. Your feelings matter.",
+        heroButton: "Track my mood ♡", streakLabel: "My Daily Streak", diaryCountLabel: "My Diary", careLabel: "Take care of yourself",
+        registerTitle: "Create account", registerSubtitle: "Create your PINKCARE profile.", nameLabel: "Name", namePlaceholder: "Your name", emailLabel: "Email", emailPlaceholder: "name@example.com", registerButton: "Register", registered: "Your account was created successfully", accountText: "Hello",
+        moodTitle: "🌈 How are you feeling today?", moodSubtitle: "Choose the emoji that fits you best.", moodPrompt: "Choose today’s mood 💗", moodReasonLabel: "Write down why you feel this way", moodReasonPlaceholder: "What made you feel this way today?", moodReasonSave: "Save my note ♡", moodReasonSaved: "Your note has been saved 💗", moodReasonNeedMood: "Choose today’s mood first.", moodReasonHistoryTitle: "📝 Saved mood notes", moodReasonEmpty: "No saved notes yet.", moodReasonTimeUnknown: "Time not recorded", moodReasonRemove: "Delete 🗑️",
+        diaryTitle: "📖 My Emotional Diary", diarySubtitle: "Write down the events and thoughts of your day here.",
+        titleLabel: "Diary title", textLabel: "Today’s feelings and thoughts", titlePlaceholder: "My day today...", textPlaceholder: "Today I...",
+        saveButton: "Save ♡", entriesTitle: "🌸 My diary entries", reminderTitle: "🌷 Daily Reminder", newQuote: "New encouraging quote ♡",
+        leisureTitle: "🎨 Things to do in my free time", leisureSubtitle: "Write down things you would like to try and build your list.", leisureInputLabel: "Activity", leisurePlaceholder: "For example: read a book, draw...", leisureAddButton: "Add to my list ♡", leisureEmpty: "Your list is empty for now. Add your first activity 🌷", leisureRemove: "Delete 🗑️",
+        wishesTitle: "💫 My wishes and dreams", wishesSubtitle: "Write down the things you hope and dream for, and keep them here.", wishesInputLabel: "My wish", wishesPlaceholder: "I hope to...", wishesAddButton: "Save my wish ♡", wishesEmpty: "You haven't written any wishes yet. Add your first dream 🌷", wishesDone: "Mark as completed", wishesCompleted: "Wish completed ✨", wishesRemove: "Delete 🗑️",
+        relationshipTitle: "💕 Love and relationship advice", relationshipSubtitle: "Simple reminders for a healthy, respectful relationship.",
+        relationshipTip1Title: "🗣️ Talk openly", relationshipTip1: "Calmly share how you feel and what you need. Listen carefully to the other person too.",
+        relationshipTip2Title: "🤝 Respect goes both ways", relationshipTip2: "Even when you disagree, it is important not to insult or pressure each other.",
+        relationshipTip3Title: "🌱 Be yourself", relationshipTip3: "Keep your friends, interests, and goals. Healthy love does not mean losing yourself.",
+        relationshipTip4Title: "🧭 Share your boundaries", relationshipTip4: "You have the right to say what feels comfortable or uncomfortable. “No” should be respected.",
+        relationshipTip5Title: "⏳ There is no need to rush", relationshipTip5: "Trust takes time. Choose your own pace for every step in a relationship.",
+        relationshipTip6Title: "🛟 Put your safety first", relationshipTip6: "If there is fear, threats, controlling behavior, or abuse, seek help from a trusted adult or professional.",
+        skincareTitle: "🌿 Simple skin care tips", skincareSubtitle: "Easy everyday steps that can help care for your skin.",
+        skincareTip1Title: "🧼 Wash gently", skincareTip1: "Wash your face morning and evening with a gentle cleanser and lukewarm water. Avoid scrubbing hard.",
+        skincareTip2Title: "💧 Moisturize", skincareTip2: "Apply a moisturizer suited to your skin after washing. Oily skin needs moisture too.",
+        skincareTip3Title: "☀️ Protect from the sun", skincareTip3: "Use SPF 30 or higher sunscreen when going outside during the day, and reapply if staying out.",
+        skincareTip4Title: "🫧 Add products slowly", skincareTip4: "Do not start many new products at once. Try a small amount on a small area first.",
+        skincareTip5Title: "🙅 Don’t pick your skin", skincareTip5: "Picking pimples or scrubbing harshly can irritate skin and may leave scars.",
+        skincareTip6Title: "🩺 Get help when needed", skincareTip6: "If your skin keeps hurting, itching, getting red, or getting worse, ask a doctor or dermatologist for advice.",
+        footerLine1: "Your feelings matter. Your story matters.", footerLine2: "Made with love 🌷",
+        moodSelected: "Today’s mood", chooseMood: "Choose today’s mood 💗",
+        emptyDiary: "No diary entries yet. Leave your first message 🌸", edit: "Edit ✏️", remove: "Delete 🗑️",
+        saved: "Diary entry saved successfully 💗", deleteConfirm: "Delete this diary entry?", editSave: "Save changes ♡",
+        moods: {happy:"Happy", calm:"Calm", excited:"Excited", tired:"Tired", sad:"Sad", worried:"Worried", anxious:"Anxious", bored:"Bored"},
+        quotes: [
+            "You don’t have to be perfect. Being yourself is enough. 💗",
+            "Be as gentle with yourself as you are with others. 🌷",
+            "You don’t have to accomplish everything in one day. Small steps are progress. ✨",
+            "Your feelings matter. Listen to yourself. 🎀",
+            "Rest is also a way of caring for yourself. 🌸",
+            "You can ask for help. You don’t have to do everything alone. 💕",
+            "Today, you may find at least one beautiful moment. 🌞",
+            "Notice your progress — every small step matters. 🌱",
+            "You are improving a little every day. Remind yourself of that. 💗",
+            "It is never too late to begin again, reset, and try once more. 🕊️",
+            "Listen to your heart. You know how to care for yourself. 🎀"
+        ]
+    }
+};
+
+let currentLanguage = localStorage.getItem("pinkcare_language") || "mn";
+
+function applyLanguage(language) {
+    currentLanguage = language;
+    localStorage.setItem("pinkcare_language", language);
+    document.documentElement.lang = language;
+    const t = translations[language];
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        if (el.id === "quote") {
+            el.textContent = t.quotes[0];
+        } else {
+            el.textContent = t[el.dataset.i18n];
+        }
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        el.placeholder = t[el.dataset.i18nPlaceholder];
+    });
+    document.querySelectorAll("[data-i18n-mood]").forEach(el => {
+        el.textContent = t.moods[el.dataset.i18nMood];
+    });
+    document.querySelectorAll("[data-lang]").forEach(button => {
+        button.classList.toggle("active", button.dataset.lang === language);
+    });
+    loadAccountButton();
+    showMood();
+    renderMoodReasons();
+    renderDiary();
+    renderLeisure();
+    renderWishes();
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+    button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+});
+
+// Local PINKCARE account
+const accountModal = document.getElementById("accountModal");
+const accountButton = document.getElementById("accountButton");
+const accountForm = document.getElementById("accountForm");
+const accountStatus = document.getElementById("accountStatus");
+
+function loadAccountButton() {
+    const account = getData("pinkcare_account", null);
+    if (account) {
+        accountButton.textContent = translations[currentLanguage].accountText + ", " + account.name;
+        accountStatus.textContent = account.name + " · " + account.email;
+    }
+}
+
+accountButton.addEventListener("click", () => accountModal.classList.add("open"));
+document.getElementById("closeAccountModal").addEventListener("click", () => accountModal.classList.remove("open"));
+accountModal.addEventListener("click", event => {
+    if (event.target === accountModal) accountModal.classList.remove("open");
+});
+
+accountForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.getElementById("accountName").value.trim();
+    const email = document.getElementById("accountEmail").value.trim();
+    if (!name || !email) return;
+    localStorage.setItem("pinkcare_account", JSON.stringify({ name, email }));
+    accountStatus.textContent = translations[currentLanguage].registered + " — " + name;
+    loadAccountButton();
+});
+
+
+const STORAGE = {
+    diary: "pinkcare_diary",
+    mood: "pinkcare_mood",
+    activity: "pinkcare_activity"
+};
+
+function getData(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return data ?? fallback;
+    } catch {
+        return fallback;
+    }
+}
+
+let diary = getData(STORAGE.diary, []);
+let moods = getData(STORAGE.mood, {});
+let activity = getData(STORAGE.activity, []);
+const MOOD_NOTES_STORAGE = "pinkcare_mood_notes";
+let moodNotes = getData(MOOD_NOTES_STORAGE, null);
+if (!Array.isArray(moodNotes)) {
+    moodNotes = [];
+}
+if (localStorage.getItem(MOOD_NOTES_STORAGE) === null) {
+    moodNotes = Object.entries(moods)
+        .filter(([, entry]) => typeof entry.reason === "string" && entry.reason.trim())
+        .map(([dateKey, entry]) => ({
+            id: `legacy-${dateKey}`,
+            mood: entry.mood,
+            emoji: entry.emoji,
+            reason: entry.reason,
+            savedAt: entry.savedAt || "",
+            dateKey
+        }));
+    localStorage.setItem(MOOD_NOTES_STORAGE, JSON.stringify(moodNotes));
+}
+const LEISURE_STORAGE = "pinkcare_leisure";
+let leisureItems = getData(LEISURE_STORAGE, []);
+const WISHES_STORAGE = "pinkcare_wishes";
+let wishes = getData(WISHES_STORAGE, []);
+
+function today() {
+    const d = new Date();
+
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0")
+    ].join("-");
+}
+
+function saveActivity() {
+    const date = today();
+
+    if (!activity.includes(date)) {
+        activity.push(date);
+        localStorage.setItem(
+            STORAGE.activity,
+            JSON.stringify(activity)
+        );
+    }
+
+    updateStats();
+}
+
+function getStreak() {
+    const dates = new Set(activity);
+
+    let date = new Date();
+
+    if (!dates.has(today())) {
+        date.setDate(date.getDate() - 1);
+    }
+
+    let count = 0;
+
+    while (true) {
+        const key = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0")
+        ].join("-");
+
+        if (!dates.has(key)) break;
+
+        count++;
+        date.setDate(date.getDate() - 1);
+    }
+
+    return count;
+}
+
+function updateStats() {
+    document.getElementById("streak").textContent =
+        getStreak() + " 🔥";
+
+    document.getElementById("entryCount").textContent =
+        diary.length + " 📖";
+}
+
+const moodButtons = document.querySelectorAll(".mood");
+
+function renderMoodReasons() {
+    const list = document.getElementById("moodReasonList");
+    list.replaceChildren();
+
+    const entries = [...moodNotes].sort((a, b) =>
+        (b.savedAt || b.dateKey || "").localeCompare(a.savedAt || a.dateKey || "")
+    );
+
+    if (entries.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = translations[currentLanguage].moodReasonEmpty;
+        list.appendChild(empty);
+        return;
+    }
+
+    entries.forEach(entry => {
+        const item = document.createElement("article");
+        item.className = "diary-item";
+
+        const mood = document.createElement("h3");
+        const moodName = translations[currentLanguage].moods[entry.mood] || entry.mood;
+        mood.textContent = `${entry.emoji || ""} ${moodName}`;
+
+        const reason = document.createElement("p");
+        reason.textContent = entry.reason;
+
+        const date = document.createElement("small");
+        const dateKey = entry.dateKey || (entry.savedAt ? entry.savedAt.slice(0, 10) : today());
+        const recordedAt = entry.savedAt ? new Date(entry.savedAt) : new Date(`${dateKey}T00:00:00`);
+        const timeLabel = entry.savedAt
+            ? recordedAt.toLocaleString(currentLanguage === "mn" ? "mn-MN" : "en-US")
+            : `${recordedAt.toLocaleDateString(currentLanguage === "mn" ? "mn-MN" : "en-US")} · ${translations[currentLanguage].moodReasonTimeUnknown}`;
+        date.textContent = timeLabel;
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "delete-btn";
+        remove.textContent = translations[currentLanguage].moodReasonRemove;
+        remove.addEventListener("click", () => deleteMoodNote(entry.id));
+
+        item.append(mood, reason, date, remove);
+        list.appendChild(item);
+    });
+}
+
+function deleteMoodNote(id) {
+    const note = moodNotes.find(entry => entry.id === id);
+    if (!note) return;
+
+    moodNotes = moodNotes.filter(entry => entry.id !== id);
+    localStorage.setItem(MOOD_NOTES_STORAGE, JSON.stringify(moodNotes));
+
+    const noteDate = note.dateKey || (note.savedAt ? note.savedAt.slice(0, 10) : "");
+    const currentMood = moods[noteDate];
+    if (currentMood && (
+        (note.savedAt && currentMood.savedAt === note.savedAt) ||
+        (!note.savedAt && note.id === `legacy-${noteDate}`)
+    )) {
+        currentMood.reason = "";
+        currentMood.savedAt = "";
+        localStorage.setItem(STORAGE.mood, JSON.stringify(moods));
+    }
+
+    if (noteDate === today()) {
+        document.getElementById("moodReason").value = "";
+        document.getElementById("moodReasonStatus").textContent = "";
+    }
+    renderMoodReasons();
+}
+
+function showMood() {
+    let saved = moods[today()];
+
+    if (saved) {
+        const legacyMoodKeys = {
+            "Аз жаргалтай": "happy",
+            "Тайван": "calm",
+            "Догдолсон": "excited",
+            "Ядарсан": "tired",
+            "Гунигтай": "sad",
+            "Сандарсан": "worried",
+            "Шантарсан": "give up",
+            "Залхсан": "bored"
+        };
+        saved = {
+            ...saved,
+            mood: legacyMoodKeys[saved.mood] || saved.mood
+        };
+    }
+
+    moodButtons.forEach(button => {
+        const isSelected = saved &&
+            button.dataset.mood === saved.mood;
+
+        button.classList.toggle("selected", Boolean(isSelected));
+    });
+
+    const t = translations[currentLanguage];
+    document.getElementById("selectedMood").textContent =
+        saved
+            ? saved.emoji + " " + t.moodSelected + ": " + t.moods[saved.mood]
+            : t.chooseMood;
+    document.getElementById("moodReason").value =
+        saved && typeof saved.reason === "string" ? saved.reason : "";
+    document.getElementById("moodReasonStatus").textContent = "";
+    renderMoodReasons();
+}
+
+moodButtons.forEach(button => {
+    button.addEventListener("click", function() {
+        moods[today()] = {
+            mood: this.dataset.mood,
+            emoji: this.dataset.emoji,
+            reason: moods[today()]?.reason || "",
+            savedAt: moods[today()]?.savedAt || ""
+        };
+
+        localStorage.setItem(
+            STORAGE.mood,
+            JSON.stringify(moods)
+        );
+
+        saveActivity();
+        showMood();
+    });
+});
+
+document.getElementById("moodReasonForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const savedMood = moods[today()];
+    const status = document.getElementById("moodReasonStatus");
+
+    if (!savedMood) {
+        status.textContent = translations[currentLanguage].moodReasonNeedMood;
+        return;
+    }
+
+    savedMood.reason = document.getElementById("moodReason").value.trim();
+    const savedAt = new Date().toISOString();
+    savedMood.savedAt = savedAt;
+    if (savedMood.reason) {
+        moodNotes.push({
+            id: `${savedAt}-${Math.random().toString(36).slice(2)}`,
+            mood: savedMood.mood,
+            emoji: savedMood.emoji,
+            reason: savedMood.reason,
+            savedAt,
+            dateKey: today()
+        });
+        localStorage.setItem(MOOD_NOTES_STORAGE, JSON.stringify(moodNotes));
+    }
+    localStorage.setItem(STORAGE.mood, JSON.stringify(moods));
+    status.textContent = translations[currentLanguage].moodReasonSaved;
+    renderMoodReasons();
+});
+
+let editingId = null;
+
+function renderDiary() {
+    const list = document.getElementById("diaryList");
+
+    list.innerHTML = "";
+
+    if (diary.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = translations[currentLanguage].emptyDiary;
+
+        list.appendChild(empty);
+    }
+
+    [...diary]
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .forEach(entry => {
+            const card = document.createElement("div");
+            card.className = "diary-item";
+
+            const title = document.createElement("h3");
+            title.textContent = entry.title;
+
+            const date = document.createElement("small");
+            date.textContent = new Date(entry.createdAt)
+                .toLocaleString(currentLanguage === "mn" ? "mn-MN" : "en-US");
+
+            const body = document.createElement("p");
+            body.textContent = entry.text;
+
+            const edit = document.createElement("button");
+            edit.className = "edit-btn";
+            edit.textContent = translations[currentLanguage].edit;
+            edit.onclick = () => editDiary(entry.id);
+
+            const remove = document.createElement("button");
+            remove.className = "delete-btn";
+            remove.textContent = translations[currentLanguage].remove;
+            remove.onclick = () => deleteDiary(entry.id);
+
+            card.append(title, date, body, edit, remove);
+            list.appendChild(card);
+        });
+
+    updateStats();
+}
+
+function renderLeisure() {
+    const list = document.getElementById("leisureList");
+    list.innerHTML = "";
+
+    if (leisureItems.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "subtitle";
+        empty.textContent = translations[currentLanguage].leisureEmpty;
+        list.appendChild(empty);
+        return;
+    }
+
+    [...leisureItems]
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .forEach(item => {
+            const row = document.createElement("div");
+            row.className = "leisure-item";
+            row.classList.toggle("done", item.done);
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = item.done;
+            checkbox.id = "leisure-" + item.id;
+            checkbox.addEventListener("change", () => {
+                item.done = checkbox.checked;
+                localStorage.setItem(LEISURE_STORAGE, JSON.stringify(leisureItems));
+                renderLeisure();
+            });
+
+            const label = document.createElement("label");
+            label.htmlFor = checkbox.id;
+            label.textContent = item.text;
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "delete-btn";
+            remove.textContent = translations[currentLanguage].leisureRemove;
+            remove.addEventListener("click", () => {
+                leisureItems = leisureItems.filter(entry => entry.id !== item.id);
+                localStorage.setItem(LEISURE_STORAGE, JSON.stringify(leisureItems));
+                renderLeisure();
+            });
+
+            row.append(checkbox, label, remove);
+            list.appendChild(row);
+        });
+}
+
+document.getElementById("leisureForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const input = document.getElementById("leisureInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    leisureItems.push({
+        id: Date.now(),
+        text,
+        done: false,
+        createdAt: Date.now()
+    });
+    localStorage.setItem(LEISURE_STORAGE, JSON.stringify(leisureItems));
+    event.currentTarget.reset();
+    renderLeisure();
+});
+
+function renderWishes() {
+    const list = document.getElementById("wishesList");
+    list.innerHTML = "";
+
+    if (wishes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "subtitle";
+        empty.textContent = translations[currentLanguage].wishesEmpty;
+        list.appendChild(empty);
+        return;
+    }
+
+    [...wishes]
+        .sort((a, b) => b.createdAt - a.createdAt)
+        .forEach(wish => {
+            const card = document.createElement("article");
+            card.className = "diary-item wish-item";
+            card.classList.toggle("done", Boolean(wish.done));
+
+            const text = document.createElement("p");
+            text.textContent = wish.text;
+
+            const status = document.createElement("label");
+            status.className = "wish-status";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.checked = Boolean(wish.done);
+            checkbox.addEventListener("change", () => {
+                wish.done = checkbox.checked;
+                localStorage.setItem(WISHES_STORAGE, JSON.stringify(wishes));
+                renderWishes();
+            });
+
+            const statusText = document.createElement("span");
+            statusText.textContent = wish.done
+                ? translations[currentLanguage].wishesCompleted
+                : translations[currentLanguage].wishesDone;
+            status.append(checkbox, statusText);
+
+            const date = document.createElement("small");
+            date.textContent = new Date(wish.createdAt)
+                .toLocaleString(currentLanguage === "mn" ? "mn-MN" : "en-US");
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "delete-btn";
+            remove.textContent = translations[currentLanguage].wishesRemove;
+            remove.addEventListener("click", () => {
+                wishes = wishes.filter(item => item.id !== wish.id);
+                localStorage.setItem(WISHES_STORAGE, JSON.stringify(wishes));
+                renderWishes();
+            });
+
+            card.append(status, text, date, remove);
+            list.appendChild(card);
+        });
+}
+
+document.getElementById("wishesForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const input = document.getElementById("wishesInput");
+    const text = input.value.trim();
+    if (!text) return;
+
+    wishes.push({ id: Date.now(), text, createdAt: Date.now() });
+    localStorage.setItem(WISHES_STORAGE, JSON.stringify(wishes));
+    event.currentTarget.reset();
+    renderWishes();
+});
+
+document.getElementById("diaryForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const title = document.getElementById("diaryTitle")
+        .value.trim();
+
+    const text = document.getElementById("diaryText")
+        .value.trim();
+
+    if (!title || !text) return;
+
+    if (editingId !== null) {
+        const entry = diary.find(item => item.id === editingId);
+
+        if (entry) {
+            entry.title = title;
+            entry.text = text;
+        }
+
+        editingId = null;
+
+        document.getElementById("saveButton").textContent =
+            translations[currentLanguage].saveButton;
+    } else {
+        diary.push({
+            id: Date.now(),
+            title: title,
+            text: text,
+            createdAt: Date.now()
+        });
+
+        saveActivity();
+    }
+
+    localStorage.setItem(
+        STORAGE.diary,
+        JSON.stringify(diary)
+    );
+
+    this.reset();
+    renderDiary();
+
+    alert(translations[currentLanguage].saved);
+});
+
+function editDiary(id) {
+    const entry = diary.find(item => item.id === id);
+
+    if (!entry) return;
+
+    editingId = id;
+
+    document.getElementById("diaryTitle").value =
+        entry.title;
+
+    document.getElementById("diaryText").value =
+        entry.text;
+
+    document.getElementById("saveButton").textContent =
+        translations[currentLanguage].editSave;
+
+    document.getElementById("diary")
+        .scrollIntoView({ behavior: "smooth" });
+}
+
+function deleteDiary(id) {
+    if (!confirm(translations[currentLanguage].deleteConfirm)) {
+        return;
+    }
+
+    diary = diary.filter(item => item.id !== id);
+
+    localStorage.setItem(
+        STORAGE.diary,
+        JSON.stringify(diary)
+    );
+
+    renderDiary();
+}
+
+const quotes = translations.mn.quotes.concat(translations.en.quotes);
+
+function newQuote() {
+    const current = document.getElementById("quote").textContent;
+    const quotes = translations[currentLanguage].quotes;
+
+    let available = quotes.filter(q => q !== current);
+
+    const random = Math.floor(
+        Math.random() * available.length
+    );
+
+    document.getElementById("quote").textContent =
+        available[random];
+}
+
+applyLanguage(currentLanguage);
+showMood();
+renderDiary();
+renderLeisure();
+renderWishes();
+updateStats();
+</script>
+
+</body>
+</html>
